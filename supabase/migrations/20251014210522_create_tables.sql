@@ -36,7 +36,6 @@ create table if not exists orders (
     customer_id uuid not null references customers(id) on delete cascade,
     status order_status not null default 'pending',
     total numeric(12, 2) not null default 0,
-    -- mantemos denormalizado para performance
     currency text not null default 'BRL',
     created_at timestamptz default now(),
     updated_at timestamptz default now()
