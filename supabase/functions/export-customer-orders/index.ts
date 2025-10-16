@@ -26,7 +26,7 @@ Deno.serve(async (req) => {
   if (userError || !user) {
     return new Response("Invalid token", { status: 401 });
   }
-
+  console.log(user.id);
   const { data, error } = await supabase
     .from("order_details")
     .select("*")
